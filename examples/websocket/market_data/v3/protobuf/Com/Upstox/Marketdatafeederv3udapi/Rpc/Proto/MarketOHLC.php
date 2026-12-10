@@ -24,7 +24,7 @@ class MarketOHLC extends \Google\Protobuf\Internal\Message
      * @param array $data {
      *     Optional. Data for populating the Message object.
      *
-     *     @type \Com\Upstox\Marketdatafeederv3udapi\Rpc\Proto\OHLC[]|\Google\Protobuf\Internal\RepeatedField $ohlc
+     *     @type array<\Com\Upstox\Marketdatafeederv3udapi\Rpc\Proto\OHLC>|\Google\Protobuf\Internal\RepeatedField $ohlc
      * }
      */
     public function __construct($data = NULL) {
@@ -43,7 +43,7 @@ class MarketOHLC extends \Google\Protobuf\Internal\Message
 
     /**
      * Generated from protobuf field <code>repeated .com.upstox.marketdatafeederv3udapi.rpc.proto.OHLC ohlc = 1;</code>
-     * @param \Com\Upstox\Marketdatafeederv3udapi\Rpc\Proto\OHLC[]|\Google\Protobuf\Internal\RepeatedField $var
+     * @param array<\Com\Upstox\Marketdatafeederv3udapi\Rpc\Proto\OHLC>|\Google\Protobuf\Internal\RepeatedField $var
      * @return $this
      */
     public function setOhlc($var)
