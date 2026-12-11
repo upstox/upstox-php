@@ -25,6 +25,12 @@ class MarketInfo extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>map<string, .com.upstox.marketdatafeederv3udapi.rpc.proto.StatusInfo> preOpenSessionStatus = 3;</code>
      */
     private $preOpenSessionStatus;
+    /**
+     * NSE_FO/BSE_FO on index-expiry days, 15:30-15:45 only
+     *
+     * Generated from protobuf field <code>map<string, .com.upstox.marketdatafeederv3udapi.rpc.proto.StatusInfo> expiringIndexStatus = 4;</code>
+     */
+    private $expiringIndexStatus;
 
     /**
      * Constructor.
@@ -35,6 +41,8 @@ class MarketInfo extends \Google\Protobuf\Internal\Message
      *     @type array|\Google\Protobuf\Internal\MapField $segmentStatus
      *     @type array|\Google\Protobuf\Internal\MapField $casMarketStatus
      *     @type array|\Google\Protobuf\Internal\MapField $preOpenSessionStatus
+     *     @type array|\Google\Protobuf\Internal\MapField $expiringIndexStatus
+     *           NSE_FO/BSE_FO on index-expiry days, 15:30-15:45 only
      * }
      */
     public function __construct($data = NULL) {
@@ -104,6 +112,32 @@ class MarketInfo extends \Google\Protobuf\Internal\Message
     {
         $arr = GPBUtil::checkMapField($var, \Google\Protobuf\Internal\GPBType::STRING, \Google\Protobuf\Internal\GPBType::MESSAGE, \Com\Upstox\Marketdatafeederv3udapi\Rpc\Proto\StatusInfo::class);
         $this->preOpenSessionStatus = $arr;
+
+        return $this;
+    }
+
+    /**
+     * NSE_FO/BSE_FO on index-expiry days, 15:30-15:45 only
+     *
+     * Generated from protobuf field <code>map<string, .com.upstox.marketdatafeederv3udapi.rpc.proto.StatusInfo> expiringIndexStatus = 4;</code>
+     * @return \Google\Protobuf\Internal\MapField
+     */
+    public function getExpiringIndexStatus()
+    {
+        return $this->expiringIndexStatus;
+    }
+
+    /**
+     * NSE_FO/BSE_FO on index-expiry days, 15:30-15:45 only
+     *
+     * Generated from protobuf field <code>map<string, .com.upstox.marketdatafeederv3udapi.rpc.proto.StatusInfo> expiringIndexStatus = 4;</code>
+     * @param array|\Google\Protobuf\Internal\MapField $var
+     * @return $this
+     */
+    public function setExpiringIndexStatus($var)
+    {
+        $arr = GPBUtil::checkMapField($var, \Google\Protobuf\Internal\GPBType::STRING, \Google\Protobuf\Internal\GPBType::MESSAGE, \Com\Upstox\Marketdatafeederv3udapi\Rpc\Proto\StatusInfo::class);
+        $this->expiringIndexStatus = $arr;
 
         return $this;
     }

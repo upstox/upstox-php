@@ -33,6 +33,12 @@ class LTPC extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>.google.protobuf.DoubleValue iep = 5;</code>
      */
     protected $iep = null;
+    /**
+     * CTS VWAP for expiry settlement (EQ/INDEX only); unset until published
+     *
+     * Generated from protobuf field <code>.google.protobuf.DoubleValue ctsVwap = 6;</code>
+     */
+    protected $ctsVwap = null;
 
     /**
      * Constructor.
@@ -45,6 +51,8 @@ class LTPC extends \Google\Protobuf\Internal\Message
      *     @type int|string $ltq
      *     @type float $cp
      *     @type \Google\Protobuf\DoubleValue $iep
+     *     @type \Google\Protobuf\DoubleValue $ctsVwap
+     *           CTS VWAP for expiry settlement (EQ/INDEX only); unset until published
      * }
      */
     public function __construct($data = NULL) {
@@ -193,6 +201,69 @@ class LTPC extends \Google\Protobuf\Internal\Message
     public function setIepUnwrapped($var)
     {
         $this->writeWrapperValue("iep", $var);
+        return $this;}
+
+    /**
+     * CTS VWAP for expiry settlement (EQ/INDEX only); unset until published
+     *
+     * Generated from protobuf field <code>.google.protobuf.DoubleValue ctsVwap = 6;</code>
+     * @return \Google\Protobuf\DoubleValue|null
+     */
+    public function getCtsVwap()
+    {
+        return $this->ctsVwap;
+    }
+
+    public function hasCtsVwap()
+    {
+        return isset($this->ctsVwap);
+    }
+
+    public function clearCtsVwap()
+    {
+        unset($this->ctsVwap);
+    }
+
+    /**
+     * Returns the unboxed value from <code>getCtsVwap()</code>
+
+     * CTS VWAP for expiry settlement (EQ/INDEX only); unset until published
+     *
+     * Generated from protobuf field <code>.google.protobuf.DoubleValue ctsVwap = 6;</code>
+     * @return float|null
+     */
+    public function getCtsVwapUnwrapped()
+    {
+        return $this->readWrapperValue("ctsVwap");
+    }
+
+    /**
+     * CTS VWAP for expiry settlement (EQ/INDEX only); unset until published
+     *
+     * Generated from protobuf field <code>.google.protobuf.DoubleValue ctsVwap = 6;</code>
+     * @param \Google\Protobuf\DoubleValue $var
+     * @return $this
+     */
+    public function setCtsVwap($var)
+    {
+        GPBUtil::checkMessage($var, \Google\Protobuf\DoubleValue::class);
+        $this->ctsVwap = $var;
+
+        return $this;
+    }
+
+    /**
+     * Sets the field by wrapping a primitive type in a Google\Protobuf\DoubleValue object.
+
+     * CTS VWAP for expiry settlement (EQ/INDEX only); unset until published
+     *
+     * Generated from protobuf field <code>.google.protobuf.DoubleValue ctsVwap = 6;</code>
+     * @param float|null $var
+     * @return $this
+     */
+    public function setCtsVwapUnwrapped($var)
+    {
+        $this->writeWrapperValue("ctsVwap", $var);
         return $this;}
 
 }
