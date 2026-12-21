@@ -392,7 +392,9 @@ try {
 
 $apiInstance = new \Upstox\Client\Api\PostTradeApi(new GuzzleHttp\Client(),$config);
 try{
-    $result = $apiInstance->getTradesByDateRange("2023-04-01","2024-03-31",1,100,"EQ");
+    // The API only accepts a range inside one recent financial year (Apr-Mar)
+    $fyEndYear = (int)date("n") >= 4 ? (int)date("Y") : (int)date("Y") - 1;
+    $result = $apiInstance->getTradesByDateRange(($fyEndYear - 1) . "-04-01", $fyEndYear . "-03-31", 1, 100, "EQ");
     if($result->getStatus() != "success"){
         print("error in getMarketStatus");
     }
@@ -1287,7 +1289,7 @@ $ipoApiInstance = new Upstox\Client\Api\IPOApi(
     new GuzzleHttp\Client(),
     $config
 );
-$ipoSlugId = "<IPO_SLUG_ID>";
+$ipoSlugId = "sample-ipo-slug";
 
 try {
     $result = $ipoApiInstance->getIpoListing('open', null, 1, 20);
@@ -1303,8 +1305,11 @@ try {
     if ($result->getStatus() != "success") {
         print_r("error in getIpoDetails API");
     }
-} catch (Exception $e) {
-    echo 'Exception when calling IPOApi->getIpoDetails: ' . $e->getMessage() . PHP_EOL;
+} catch (Upstox\Client\ApiException $e) {
+    $code = json_decode((string)$e->getResponseBody(), true)['errors'][0]['errorCode'] ?? null;
+    if ($code !== 'UDAPI100500') {
+        echo 'getIpoDetails giving wrong error response: ' . $e->getMessage() . PHP_EOL;
+    }
 }
 
 try {
@@ -1326,12 +1331,15 @@ try {
 }
 
 try {
-    $result = $ipoApiInstance->getIpoOrderById("<IPO_ORDER_ID>");
+    $result = $ipoApiInstance->getIpoOrderById("sample-ipo-order-id");
     if ($result->getStatus() != "success") {
         print_r("error in getIpoOrderById API");
     }
-} catch (Exception $e) {
-    echo 'Exception when calling IPOApi->getIpoOrderById: ' . $e->getMessage() . PHP_EOL;
+} catch (Upstox\Client\ApiException $e) {
+    $code = json_decode((string)$e->getResponseBody(), true)['errors'][0]['errorCode'] ?? null;
+    if ($code !== 'UDAPI1238') {
+        echo 'getIpoOrderById giving wrong error response: ' . $e->getMessage() . PHP_EOL;
+    }
 }
 
 
@@ -1376,7 +1384,7 @@ try {
 // PAYOUT MANAGEMENT API TESTS
 // ============================================
 
-$payoutTransactionId = "<PAYOUT_TRANSACTION_ID>";
+$payoutTransactionId = "sample-payout-transaction-id";
 
 try {
     $result = $userApiInstance->getPayoutModes();
@@ -1387,36 +1395,41 @@ try {
     echo 'Exception when calling UserApi->getPayoutModes: ' . $e->getMessage() . PHP_EOL;
 }
 
-try {
-    $initiatePayoutRequest = new Upstox\Client\Model\InitiatePayoutRequest();
-    $initiatePayoutRequest->setMode('NEFT');
-    $initiatePayoutRequest->setAmount(1000);
-    $result = $userApiInstance->initiatePayout($initiatePayoutRequest);
-    if ($result->getStatus() != "success") {
-        print_r("error in initiatePayout API");
+// initiatePayout/modifyPayout/cancelPayout move real funds. Disabled by default;
+// set $RUN_DESTRUCTIVE_PAYOUT_TESTS = true to exercise them against a real account.
+$RUN_DESTRUCTIVE_PAYOUT_TESTS = false;
+if ($RUN_DESTRUCTIVE_PAYOUT_TESTS) {
+    try {
+        $initiatePayoutRequest = new Upstox\Client\Model\InitiatePayoutRequest();
+        $initiatePayoutRequest->setMode('NEFT');
+        $initiatePayoutRequest->setAmount(1000);
+        $result = $userApiInstance->initiatePayout($initiatePayoutRequest);
+        if ($result->getStatus() != "success") {
+            print_r("error in initiatePayout API");
+        }
+    } catch (Exception $e) {
+        echo 'Exception when calling UserApi->initiatePayout: ' . $e->getMessage() . PHP_EOL;
     }
-} catch (Exception $e) {
-    echo 'Exception when calling UserApi->initiatePayout: ' . $e->getMessage() . PHP_EOL;
-}
 
-try {
-    $modifyPayoutRequest = new Upstox\Client\Model\ModifyPayoutRequest();
-    $modifyPayoutRequest->setAmount(2000);
-    $result = $userApiInstance->modifyPayout($modifyPayoutRequest, $payoutTransactionId);
-    if ($result->getStatus() != "success") {
-        print_r("error in modifyPayout API");
+    try {
+        $modifyPayoutRequest = new Upstox\Client\Model\ModifyPayoutRequest();
+        $modifyPayoutRequest->setAmount(2000);
+        $result = $userApiInstance->modifyPayout($modifyPayoutRequest, $payoutTransactionId);
+        if ($result->getStatus() != "success") {
+            print_r("error in modifyPayout API");
+        }
+    } catch (Exception $e) {
+        echo 'Exception when calling UserApi->modifyPayout: ' . $e->getMessage() . PHP_EOL;
     }
-} catch (Exception $e) {
-    echo 'Exception when calling UserApi->modifyPayout: ' . $e->getMessage() . PHP_EOL;
-}
 
-try {
-    $result = $userApiInstance->cancelPayout($payoutTransactionId);
-    if ($result->getStatus() != "success") {
-        print_r("error in cancelPayout API");
+    try {
+        $result = $userApiInstance->cancelPayout($payoutTransactionId);
+        if ($result->getStatus() != "success") {
+            print_r("error in cancelPayout API");
+        }
+    } catch (Exception $e) {
+        echo 'Exception when calling UserApi->cancelPayout: ' . $e->getMessage() . PHP_EOL;
     }
-} catch (Exception $e) {
-    echo 'Exception when calling UserApi->cancelPayout: ' . $e->getMessage() . PHP_EOL;
 }
 
 
