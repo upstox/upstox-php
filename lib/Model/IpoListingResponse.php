@@ -56,7 +56,7 @@ class IpoListingResponse implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerTypes = [
-        'status' => 'object',
+        'status' => 'string',
         'data' => 'object',
         'meta_data' => '\Upstox\Client\Model\IpoMetaData'
     ];
@@ -216,7 +216,7 @@ class IpoListingResponse implements ModelInterface, ArrayAccess
     /**
      * Gets status
      *
-     * @return 
+     * @return string
      */
     public function getStatus()
     {
@@ -226,7 +226,7 @@ class IpoListingResponse implements ModelInterface, ArrayAccess
     /**
      * Sets status
      *
-     * @param  $status status
+     * @param string $status status
      *
      * @return $this
      */
