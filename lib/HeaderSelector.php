@@ -57,7 +57,30 @@ class HeaderSelector
         $headers['Content-Type'] = $this->selectContentTypeHeader($contentTypes);
         $headers['X-Upstox-SDK-Language'] = 'php';
         $headers['X-Upstox-SDK-Version'] = '1.32.0';
+        $acceptEncoding = self::acceptEncoding();
+        if ($acceptEncoding !== null) {
+            $headers['Accept-Encoding'] = $acceptEncoding;
+        }
         return $headers;
+    }
+
+    /**
+     * Encodings this runtime can decode, Brotli first; null when it can decode none.
+     *
+     * @return string|null
+     */
+    private static function acceptEncoding()
+    {
+        $encodings = [];
+        // Guzzle hands the header to curl, which decodes br only when built with Brotli.
+        if (\defined('CURL_VERSION_BROTLI') && \function_exists('curl_version')
+            && (\curl_version()['features'] & \CURL_VERSION_BROTLI)) {
+            $encodings[] = 'br';
+        }
+        if (\extension_loaded('zlib')) {
+            $encodings[] = 'gzip';
+        }
+        return $encodings ? \implode(', ', $encodings) : null;
     }
 
     /**
