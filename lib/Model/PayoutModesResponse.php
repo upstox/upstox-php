@@ -56,7 +56,7 @@ class PayoutModesResponse implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $swaggerTypes = [
-        'status' => 'object',
+        'status' => 'string',
         'data' => '\Upstox\Client\Model\PayoutModesData'
     ];
 
@@ -210,7 +210,7 @@ class PayoutModesResponse implements ModelInterface, ArrayAccess
     /**
      * Gets status
      *
-     * @return 
+     * @return string
      */
     public function getStatus()
     {
@@ -220,7 +220,7 @@ class PayoutModesResponse implements ModelInterface, ArrayAccess
     /**
      * Sets status
      *
-     * @param  $status status
+     * @param string $status status
      *
      * @return $this
      */
