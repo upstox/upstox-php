@@ -56,7 +56,7 @@ class HeaderSelector
 
         $headers['Content-Type'] = $this->selectContentTypeHeader($contentTypes);
         $headers['X-Upstox-SDK-Language'] = 'php';
-        $headers['X-Upstox-SDK-Version'] = '1.32.0';
+        $headers['X-Upstox-SDK-Version'] = '1.33.0';
         $acceptEncoding = self::acceptEncoding();
         if ($acceptEncoding !== null) {
             $headers['Accept-Encoding'] = $acceptEncoding;
